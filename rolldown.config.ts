@@ -16,7 +16,7 @@ const banner = `/*!
  * @license MulanPSL-2.0
  * @copyright (c) ${new Date().getFullYear()} kuankuan2007
  * @author KUANKUAN <2163826131@qq.com>
- * @source https://github.com/kuankuan/k-markdown-parser
+ * @source https://github.com/kuankuan2007/k-markdown-parser
  * @build ${new Date().toISOString()}
  * @version ${packageJson.version}
  */`;
