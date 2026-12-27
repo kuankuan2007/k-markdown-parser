@@ -3,9 +3,9 @@ import { KMarkdownSyntax, KMarkdownSyntaxMatchResult } from '../types.js';
 export const KMarkdownTableSyntax: KMarkdownSyntax = {
   name: 'table',
   matcher(text) {
-    // Match whole rows so adjacent pipes can delimit an empty cell without crossing a newline.
+    // Keep each row on one line. Body rows may have whitespace outside their pipes.
     const matcher =
-      /^\|[^\n]*\|\n\|(?:[^\S\n]*:?-{3,}:?[^\S\n]*\|)+(?:\n(?:\|[^\n]*\|(?:\n|$))+)?/gm;
+      /^\|[^\n]*\|\n\|(?:[^\S\n]*:?-{3,}:?[^\S\n]*\|)+(?:\n(?:[^\S\n]*\|[^\n]*\|[^\S\n]*(?:\n|$))+)?/gm;
     return [...text.matchAll(matcher)]
       .map((value) => {
         DEBUG: console.log(value);
