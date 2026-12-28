@@ -1,7 +1,7 @@
 import { KMarkdownSyntax } from '../types.js';
 
-const KMarkdownCodeBlockSyntax: KMarkdownSyntax = {
-  name: 'code-block',
+const KMarkdownFencedCodeBlockSyntax: KMarkdownSyntax = {
+  name: 'code-block-fenced',
   matcher(text) {
     const matcher = /^```[^\S\n]*([^\n]*)?\n([\s\S]*?)^[^\S\n]*```[^\S\n]*(?=\n|$)/gm;
     return [...text.matchAll(matcher)].map((value) => {
@@ -17,6 +17,21 @@ const KMarkdownCodeBlockSyntax: KMarkdownSyntax = {
         },
       };
     });
+  },
+};
+const KMarkdownIndentedCodeBlockSyntax: KMarkdownSyntax = {
+  name: 'code-block-indented',
+  matcher(text) {
+    const matcher =
+      /^(?: {4}|\t)(?=[^\n]*\S)[^\n]*(?:\n(?:(?: {4}|\t)(?=[^\n]*\S)[^\n]*|[ \t]*(?=\n(?: {4}|\t)(?=[^\n]*\S))))*\n?/gm;
+    return [...text.matchAll(matcher)].map((value) => ({
+      startIndex: value.index,
+      length: value[0].length,
+      node: {
+        name: 'code-block',
+        content: [value[0].replace(/^(?: {4}|\t)/gm, '').replace(/^[ \t]+$/gm, '')],
+      },
+    }));
   },
 };
 const KMarkdownCodeInlineSyntax: KMarkdownSyntax = {
@@ -35,4 +50,4 @@ const KMarkdownCodeInlineSyntax: KMarkdownSyntax = {
     });
   },
 };
-export { KMarkdownCodeBlockSyntax, KMarkdownCodeInlineSyntax };
+export { KMarkdownFencedCodeBlockSyntax, KMarkdownIndentedCodeBlockSyntax, KMarkdownCodeInlineSyntax };

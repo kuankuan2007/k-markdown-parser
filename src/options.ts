@@ -1,4 +1,8 @@
-import { KMarkdownCodeBlockSyntax, KMarkdownCodeInlineSyntax } from './syntaxes/code.js';
+import {
+  KMarkdownFencedCodeBlockSyntax,
+  KMarkdownIndentedCodeBlockSyntax,
+  KMarkdownCodeInlineSyntax,
+} from './syntaxes/code.js';
 import KMarkdownSegmentationSyntax from './syntaxes/segmentation.js';
 import KMarkdownHardLineBreakSyntax from './syntaxes/hardLineBreak.js';
 import KMarkdownQuoteSyntax from './syntaxes/quote.js';
@@ -35,7 +39,12 @@ export type TagStarterSelfReplaceName = typeof tagStarterSelfReplaceName;
 export const defaultSyntaxes: SyntaxesGroup[] = [
   {
     name: 'block',
-    syntaxes: [KMarkdownCodeBlockSyntax, KMarkdownLatexBlockSyntax],
+    syntaxes: [
+      KMarkdownFencedCodeBlockSyntax,
+      KMarkdownLatexBlockSyntax,
+      KMarkdownTableSyntax,
+      KMarkdownIndentedCodeBlockSyntax,
+    ],
     next: null,
   },
   {
@@ -59,7 +68,6 @@ export const defaultSyntaxes: SyntaxesGroup[] = [
   {
     name: 'paragraph',
     syntaxes: [
-      KMarkdownTableSyntax,
       KMarkdownTaskListSyntax,
       KMarkdownUnorderedListSyntax,
       KMarkdownOrderedListSyntax,

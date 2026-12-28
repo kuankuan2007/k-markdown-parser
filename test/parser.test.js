@@ -101,11 +101,18 @@ test('thematic breaks and quote blocks are recognized without swallowing followi
   assert.match(textOf(findNode(quoteAndTable, 'quote-block')), /quoted text/);
 });
 
-test('fenced and inline code preserve their contents', () => {
+test('fenced and indented code blocks share a node type and preserve their contents', () => {
   const fenced = parse('```ts\nconst value = `inside`;\n```');
   const codeBlock = findNode(fenced, 'code-block');
   assert.equal(codeBlock.args.language, 'ts');
+  assert.equal(codeBlock.createBy, 'code-block-fenced');
   assert.equal(codeBlock.content[0], 'const value = `inside`;\n');
+
+  const indented = parse('    const first = 1;\n\tconst second = 2;\n\n    const third = 3;\noutside');
+  const indentedCodeBlock = findNode(indented, 'code-block');
+  assert.equal(indentedCodeBlock.createBy, 'code-block-indented');
+  assert.equal(indentedCodeBlock.content[0], 'const first = 1;\nconst second = 2;\n\nconst third = 3;\n');
+  assert.equal(textOf(findNode(indented, 'paragraph')).trim(), 'outside');
 
   const inline = parse('use `**literal**` here');
   const codeInline = findNode(inline, 'code-inline');
