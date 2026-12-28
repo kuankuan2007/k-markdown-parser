@@ -3,7 +3,7 @@ import { KMarkdownSyntax } from '../types.js';
 const KMarkdownImageSyntax: KMarkdownSyntax = {
   name: 'image',
   matcher(text) {
-    const matcher = /!\[\s*([^\]]*)\s*\]\s*\(([^<][^")]*|<[^>]+>)\s*(?:"([^"]+)")?\s*\)/g;
+    const matcher = /!\[[^\S\n]*([^\]]*)[^\S\n]*\][^\S\n]*\(([^<][^")]*|<[^>]+>)[^\S\n]*(?:"([^"]+)")?[^\S\n]*\)/g;
     return [...text.matchAll(matcher)].map((value) => {
       return {
         startIndex: value.index,

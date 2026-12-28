@@ -3,7 +3,8 @@ import { KMarkdownSyntax, KMarkdownSyntaxMatchResult } from '../types.js';
 export const KMarkdownTableSyntax: KMarkdownSyntax = {
   name: 'table',
   matcher(text) {
-    const matcher = /^\|(?:[^|]+\|)+\n\|(?:\s*:?-{3,}:?\s*\|)+(?:\n\|(?:[^|]+\|)+(?:\n|$))*/gms;
+    const matcher =
+      /^\|[^\n]*\|\n\|(?:[^\S\n]*:?-{3,}:?[^\S\n]*\|)+(?:\n(?:\|[^\n]*\|(?:\n|$))+)?/gm;
     return [...text.matchAll(matcher)]
       .map((value) => {
         DEBUG: console.log(value);

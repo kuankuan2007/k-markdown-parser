@@ -1,5 +1,6 @@
 import { KMarkdownCodeBlockSyntax, KMarkdownCodeInlineSyntax } from './syntaxes/code.js';
 import KMarkdownSegmentationSyntax from './syntaxes/segmentation.js';
+import KMarkdownHardLineBreakSyntax from './syntaxes/hardLineBreak.js';
 import KMarkdownQuoteSyntax from './syntaxes/quote.js';
 import { KMarkdownWellTitleSyntax, KMarkdownGaplineTitleSyntax } from './syntaxes/title.js';
 import { FullOption, Option } from './types.js';
@@ -38,8 +39,13 @@ export const defaultSyntaxes: SyntaxesGroup[] = [
     next: null,
   },
   {
-    name: 'post-block',
-    syntaxes: [KMarkdownWellTitleSyntax, KMarkdownGaplineTitleSyntax, KMarkdownLineBetweenSyntax],
+    name: 'post-block-1',
+    syntaxes: [KMarkdownWellTitleSyntax],
+    next: 'inline',
+  },
+  {
+    name: 'post-block-2',
+    syntaxes: [KMarkdownGaplineTitleSyntax, KMarkdownLineBetweenSyntax],
     next: 'inline',
   },
   {
@@ -57,7 +63,6 @@ export const defaultSyntaxes: SyntaxesGroup[] = [
       KMarkdownTaskListSyntax,
       KMarkdownUnorderedListSyntax,
       KMarkdownOrderedListSyntax,
-      KMarkdownParagraphSyntax,
     ],
   },
   {
@@ -69,6 +74,7 @@ export const defaultSyntaxes: SyntaxesGroup[] = [
     syntaxes: [
       KMarkdownCodeInlineSyntax,
       KMarkdownLatexInlineSyntax,
+      KMarkdownHardLineBreakSyntax,
       KMarkdownBoldItalicSyntax,
       KMarkdownDeleteLineSyntax,
       KMarkdownSubscriptSyntax,
@@ -138,6 +144,7 @@ export const defaultNodeMap: Record<string, typeof KMarkdownNode<Record<string, 
   'delete-line': coreNodes.KMarkdownDeleteLineNode,
   'code-inline': coreNodes.KMarkdownCodeInlineNode,
   'line-between': coreNodes.KMarkdownLineBetweenNode,
+  'hard-line-break': coreNodes.KMarkdownHardLineBreakNode,
   'latex-block': coreNodes.KMarkdownLatexBlockNode,
   'latex-inline': coreNodes.KMarkdownLatexInlineNode,
   emoji: coreNodes.KMarkdownEmojiNode,

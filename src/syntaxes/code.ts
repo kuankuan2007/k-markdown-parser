@@ -3,7 +3,7 @@ import { KMarkdownSyntax } from '../types.js';
 const KMarkdownCodeBlockSyntax: KMarkdownSyntax = {
   name: 'code-block',
   matcher(text) {
-    const matcher = /^```\s*([^\n]*)?\n((?:(?!```).)*)```/gms;
+    const matcher = /^```[^\S\n]*([^\n]*)?\n([\s\S]*?)^[^\S\n]*```[^\S\n]*(?=\n|$)/gm;
     return [...text.matchAll(matcher)].map((value) => {
       return {
         startIndex: value.index,
