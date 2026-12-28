@@ -166,6 +166,32 @@ test('tables parse header, body, and column alignment', () => {
   assert.deepEqual(rows[1].content.map(textOf), ['a', 'b', 'c']);
 });
 
+test('tables preserve empty cells and whitespace around body rows', () => {
+  const compact = parse(String.raw`||B|
+|---|---|
+|a\|b||
+||2|
+|||
+|1|2|`);
+  const padded = parse(String.raw`| |B|
+|---|---|
+|a\|b| |
+| |2|
+| | |
+|1|2|`);
+  assert.deepEqual(compact, padded);
+  const table = findNode(compact, 'table');
+  assert.equal(table.content.length, 5);
+  assert.ok(table.content.every((row) => row.content.length === 2));
+
+  const header = '|A|B|\n|---|---|\n';
+  const plainRows = parse(`${header}|1|2|\n|3|4|`);
+  const whitespaceRows = parse(`${header}|1|2| \n\t|3|4|`);
+  assert.deepEqual(whitespaceRows, plainRows);
+  assert.deepEqual(directNodeIds(whitespaceRows), ['table']);
+  assert.deepEqual(directNodeIds(compact), ['table']);
+});
+
 test('inline and block LaTeX are distinguished', () => {
   const inline = parse('Value $x + y$');
   assert.equal(textOf(findNode(inline, 'latex-inline')), 'x + y');

@@ -4,7 +4,7 @@ export const KMarkdownTableSyntax: KMarkdownSyntax = {
   name: 'table',
   matcher(text) {
     const matcher =
-      /^\|[^\n]*\|\n\|(?:[^\S\n]*:?-{3,}:?[^\S\n]*\|)+(?:\n(?:\|[^\n]*\|(?:\n|$))+)?/gm;
+      /^\|[^\n]*\|\n\|(?:[^\S\n]*:?-{3,}:?[^\S\n]*\|)+(?:\n(?:[^\S\n]*\|[^\n]*\|[^\S\n]*(?:\n|$))+)?/gm;
     return [...text.matchAll(matcher)]
       .map((value) => {
         DEBUG: console.log(value);
