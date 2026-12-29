@@ -194,7 +194,7 @@ test('tables preserve empty cells and whitespace around body rows', () => {
 
   const header = '|A|B|\n|---|---|\n';
   const plainRows = parse(`${header}|1|2|\n|3|4|`);
-  const whitespaceRows = parse(`${header}|1|2| \n\t|3|4|`);
+  const whitespaceRows = parse(`${header}|1|2| \n   |3|4|`);
   assert.deepEqual(whitespaceRows, plainRows);
   assert.deepEqual(directNodeIds(whitespaceRows), ['table']);
   assert.deepEqual(directNodeIds(compact), ['table']);

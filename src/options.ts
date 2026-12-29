@@ -38,14 +38,18 @@ export type TagStarterSelfReplaceName = typeof tagStarterSelfReplaceName;
 
 export const defaultSyntaxes: SyntaxesGroup[] = [
   {
-    name: 'block',
+    name: 'block-1',
     syntaxes: [
       KMarkdownFencedCodeBlockSyntax,
       KMarkdownLatexBlockSyntax,
-      KMarkdownTableSyntax,
       KMarkdownIndentedCodeBlockSyntax,
     ],
     next: null,
+  },
+  {
+    name: 'block-2',
+    syntaxes: [KMarkdownTableSyntax],
+    next: 'inline',
   },
   {
     name: 'post-block-1',
