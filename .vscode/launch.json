@@ -9,9 +9,9 @@
       "request": "launch",
       "runtimeArgs": [
         "run",
-        "test"
+        "test:legacy"
       ],
-      "runtimeExecutable": "npm",
+      "runtimeExecutable": "pnpm",
       "skipFiles": [
         "<node_internals>/**"
       ],
