@@ -22,7 +22,7 @@
   },
   "author": "kuankuan",
   "license": "MulanPSL-2.0",
-  "types": "types/index.d.ts",
+  "types": "dist/index.d.ts",
   "devDependencies": {
     "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
@@ -38,8 +38,7 @@
     "typescript": "^7.1.2"
   },
   "files": [
-    "dist",
-    "types"
+    "dist"
   ],
   "type": "module",
   "keywords": [

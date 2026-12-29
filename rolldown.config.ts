@@ -52,20 +52,17 @@ function copyDtsPlugin(): Plugin {
     async writeBundle() {
       console.log('[copy-dts] start make .d.ts files');
       const typesDir = path.resolve(process.cwd(), 'types');
-      const copyFrom = path.resolve(typesDir, 'src');
+      const copyFrom = typesDir;
       const distDir = path.resolve(process.cwd(), 'dist');
 
       if (fs.existsSync(typesDir)) {
         await fs.promises.rm(typesDir, { recursive: true, force: true });
       }
-      await fs.promises.mkdir(typesDir, { recursive: true });
-
       await exec('npx tsc');
       console.log('[copy-dts] tsc done');
 
-      if (!fs.existsSync(typesDir)) {
-        console.warn('[copy-dts] types/src not found, please run tsc first');
-        return;
+      if (!fs.existsSync(path.resolve(copyFrom, 'index.d.ts'))) {
+        throw new Error('[copy-dts] types/index.d.ts was not generated');
       }
       async function copyDts(src: string, dest: string) {
         await fs.promises.mkdir(dest, { recursive: true });
