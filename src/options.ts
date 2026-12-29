@@ -67,11 +67,7 @@ export const defaultSyntaxes: SyntaxesGroup[] = [
   },
   {
     name: 'paragraph',
-    syntaxes: [
-      KMarkdownTaskListSyntax,
-      KMarkdownUnorderedListSyntax,
-      KMarkdownOrderedListSyntax,
-    ],
+    syntaxes: [KMarkdownTaskListSyntax, KMarkdownUnorderedListSyntax, KMarkdownOrderedListSyntax],
   },
   {
     name: 'post-paragraph',

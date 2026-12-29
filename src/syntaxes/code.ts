@@ -50,4 +50,8 @@ const KMarkdownCodeInlineSyntax: KMarkdownSyntax = {
     });
   },
 };
-export { KMarkdownFencedCodeBlockSyntax, KMarkdownIndentedCodeBlockSyntax, KMarkdownCodeInlineSyntax };
+export {
+  KMarkdownFencedCodeBlockSyntax,
+  KMarkdownIndentedCodeBlockSyntax,
+  KMarkdownCodeInlineSyntax,
+};
