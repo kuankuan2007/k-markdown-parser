@@ -132,7 +132,6 @@ export default defineConfig([
               targets: { ie: '11' },
               useBuiltIns: false,
               modules: false,
-              bugfixes: true,
             },
           ],
           ['@babel/preset-typescript', { onlyRemoveTypeImports: true }],

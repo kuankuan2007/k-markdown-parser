@@ -23,19 +23,19 @@
   "license": "MulanPSL-2.0",
   "types": "types/index.d.ts",
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
-    "@babel/preset-typescript": "^7.29.7",
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.8",
     "@eslint/js": "^10.0.1",
-    "@rollup/plugin-babel": "^7.1.0",
-    "@types/node": "^25.9.1",
-    "esbuild": "^0.28.0",
-    "eslint": "^10.4.1",
-    "prettier": "^3.8.3",
-    "rolldown": "^1.1.0",
-    "rollup": "^4.61.1",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "rolldown": "^1.6.0",
+    "rollup": "^5.2.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.60.1"
+    "typescript-eslint": "^8.79.0"
   },
   "files": [
     "dist",
@@ -64,5 +64,5 @@
   },
   "unpkg": "dist/index.iife.min.js",
   "jsdelivr": "dist/index.iife.min.js",
-  "packageManager": "pnpm@11.5.2"
+  "packageManager": "pnpm@12.31.0"
 }
