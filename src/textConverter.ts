@@ -1,12 +1,16 @@
 import { tagStarterSelfReplaceName } from './options.js';
 import { FullOption } from './types.js';
 
-export function markdown2Inner(text: string, options: FullOption) {
-  text = text.replaceAll('\r\n', '\n');
-  text = text.replaceAll('\r', '\n');
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
-  text = text.replaceAll(
-    options.replacerTagStart,
+export function markdown2Inner(text: string, options: FullOption) {
+  text = text.replace(/\r\n/g, '\n');
+  text = text.replace(/\r/g, '\n');
+
+  text = text.replace(
+    new RegExp(escapeRegExp(options.replacerTagStart), 'g'),
     `${options.replacerTagStart}${options.replacerTagMap[tagStarterSelfReplaceName]}`
   );
   text = text.replace(/\\\\/g, `${options.replacerTagStart}${options.replacerTagMap['\\']}`);
@@ -17,11 +21,11 @@ export function markdown2Inner(text: string, options: FullOption) {
       `${options.replacerTagStart}${options.replacerTagMap[char]}`
     );
   }
-  text = text.replaceAll('\\(.)', '$1');
+  text = text.replace(/\\(.)/g, '$1');
   return text;
 }
 export function inner2Markdown(text: string, options: FullOption) {
-  text = text.replaceAll('\n', '\r\n');
+  text = text.replace(/\n/g, '\r\n');
 
   for (const char in options.replacerTagMap) {
     text = text.replace(
@@ -40,7 +44,7 @@ export function inner2Markdown(text: string, options: FullOption) {
 }
 
 export function inner2Plant(text: string, options: FullOption) {
-  let target = text.replaceAll('\n', '\r\n');
+  let target = text.replace(/\n/g, '\r\n');
 
   for (const char in options.replacerTagMap) {
     target = target.replace(
@@ -58,10 +62,13 @@ export function inner2Plant(text: string, options: FullOption) {
   return target;
 }
 export function plantToInner(text: string, options: FullOption): string {
-  text = text.replaceAll('\r\n', '\n');
-  text = text.replaceAll('\r', '\n');
+  text = text.replace(/\r\n/g, '\n');
+  text = text.replace(/\r/g, '\n');
   for (const char in options.replacerTagMap) {
-    text = text.replaceAll(char, `${options.replacerTagStart}${options.replacerTagMap[char]}`);
+    text = text.replace(
+      new RegExp(escapeRegExp(char), 'g'),
+      `${options.replacerTagStart}${options.replacerTagMap[char]}`
+    );
   }
   text = text.replace(
     options.replacerTagStart,

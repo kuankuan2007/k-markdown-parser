@@ -6,8 +6,8 @@ const KMarkdownQuoteSyntax: KMarkdownSyntax = {
     const matcher = /^[^\S\n]*>[^\n]*(?:\n[^\S\n]*>[^\n]*)*/gm;
     return [...text.matchAll(matcher)].map((value) => {
       const content = value[0]
-        .replaceAll(/^[^\S\n]*>[^\S\n]*/gm, '')
-        .replaceAll(/^[^\S\n]*$/gm, '');
+        .replace(/^[^\S\n]*>[^\S\n]*/gm, '')
+        .replace(/^[^\S\n]*$/gm, '');
       return {
         startIndex: value.index,
         length: value[0].length,

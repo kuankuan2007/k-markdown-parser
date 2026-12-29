@@ -54,6 +54,7 @@ test('parser returns a root node and handles empty and plain input', () => {
 test('line endings and escaped-character conversion round-trip', () => {
   const parser = new KMarkdownParser();
   assert.equal(parser.markdown2Inner('a\r\nb\rc'), 'a\nb\nc');
+  assert.equal(parser.markdown2Inner(String.raw`\a \b`), 'a b');
 
   const escaped = parser.markdown2Inner(String.raw`\*`);
   assert.equal(escaped, '¨AS');
