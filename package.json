@@ -4,9 +4,10 @@
   "description": "a Markdown parser",
   "main": "dist/index.js",
   "scripts": {
-    "lint": "eslint src/**/*",
-    "lint:fix": "eslint src/**/* --fix",
-    "format": "prettier --write src/**/*",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt src/ server/ schema/ util/ tests/",
+    "format:check": "oxfmt --check src/ server/ schema/ util/ tests/",
     "test": "pnpm run build && node --test test/parser.test.js",
     "test:legacy": "rolldown -c rolldown.config.test.ts && node ./test/dist/index.js",
     "build": "rolldown -c rolldown.config.ts"
@@ -30,12 +31,11 @@
     "@rollup/plugin-babel": "^7.2.1",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "eslint": "^10.17.0",
-    "prettier": "^3.10.3",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "rolldown": "^1.6.0",
     "rollup": "^5.2.1",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.79.0"
+    "typescript": "^6.0.3"
   },
   "files": [
     "dist",
