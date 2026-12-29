@@ -64,6 +64,7 @@ console.log(root.content); // 子节点或字符串组成的数组
 | `quote-block` | `KMarkdownQuoteBlockNode` | — |
 | `code-block` | `KMarkdownCodeBlockNode` | `{ language?: string }` |
 | `code-inline` | `KMarkdownCodeInlineNode` | — |
+| `hard-line-break` | `KMarkdownHardLineBreakNode` | — |
 | `latex-block` | `KMarkdownLatexBlockNode` | — |
 | `latex-inline` | `KMarkdownLatexInlineNode` | — |
 | `line-between` | `KMarkdownLineBetweenNode` | — |

@@ -3,7 +3,7 @@ import { KMarkdownSyntax } from '../types.js';
 const KMarkdownWellTitleSyntax: KMarkdownSyntax = {
   name: 'well-title',
   matcher(text) {
-    const matcher = /^(#+)\s*([^{\n#]+)[\s#]*(?:\{([^}\n]+)\})?\s*\n$/gm;
+    const matcher = /^(#+)[^\S\n]*([^{\n#]+)(?:[^\S\n]|#)*(?:\{([^}\n]+)\})?[^\S\n]*$/gm;
     return [...text.matchAll(matcher)].map((value) => {
       return {
         startIndex: value.index,
@@ -23,7 +23,7 @@ const KMarkdownWellTitleSyntax: KMarkdownSyntax = {
 const KMarkdownGaplineTitleSyntax: KMarkdownSyntax = {
   name: 'gapline-title',
   matcher(text) {
-    const matcher = /^(.+)\n(-{3,}|={3,})/gm;
+    const matcher = /^(.+)\n(-{3,}|={3,})[^\S\n]*$/gm;
     return [...text.matchAll(matcher)].map((value) => {
       return {
         startIndex: value.index,

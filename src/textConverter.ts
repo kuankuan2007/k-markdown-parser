@@ -21,7 +21,7 @@ export function markdown2Inner(text: string, options: FullOption) {
   return text;
 }
 export function inner2Markdown(text: string, options: FullOption) {
-  text = text.replace('\n', '\r\n');
+  text = text.replaceAll('\n', '\r\n');
 
   for (const char in options.replacerTagMap) {
     text = text.replace(
@@ -40,7 +40,7 @@ export function inner2Markdown(text: string, options: FullOption) {
 }
 
 export function inner2Plant(text: string, options: FullOption) {
-  let target = text.replace('\n', '\r\n');
+  let target = text.replaceAll('\n', '\r\n');
 
   for (const char in options.replacerTagMap) {
     target = target.replace(
@@ -58,10 +58,10 @@ export function inner2Plant(text: string, options: FullOption) {
   return target;
 }
 export function plantToInner(text: string, options: FullOption): string {
-  text = text.replace('\r\n', '\n');
-  text = text.replace('\r', '\n');
+  text = text.replaceAll('\r\n', '\n');
+  text = text.replaceAll('\r', '\n');
   for (const char in options.replacerTagMap) {
-    text = text.replace(char, `${options.replacerTagStart}${options.replacerTagMap[char]}`);
+    text = text.replaceAll(char, `${options.replacerTagStart}${options.replacerTagMap[char]}`);
   }
   text = text.replace(
     options.replacerTagStart,

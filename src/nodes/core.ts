@@ -87,6 +87,10 @@ export class KMarkdownLineBetweenNode extends KMarkdownNode<Record<string, never
   id = 'line-between';
   [nodeCanParseSubContent] = false;
 }
+export class KMarkdownHardLineBreakNode extends KMarkdownNode<Record<string, never>> {
+  id = 'hard-line-break';
+  [nodeCanParseSubContent] = false;
+}
 export class KMarkdownEmojiNode extends KMarkdownNode<{
   name: string;
 }> {

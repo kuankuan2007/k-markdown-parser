@@ -265,3 +265,8 @@ $$E=\sqrt{mc^2+pc}$$
 >
 > 如果你在使用 Vue 框架，可以参考或直接使用该渲染库：[k-markdown-vue](https://github.com/kuankuan2007/k-markdown-vue)
 
+| A | B |
+|---|---|
+| 1 | |
+| 2 ||
+| 3 | 4 |

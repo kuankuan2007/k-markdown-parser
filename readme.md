@@ -64,6 +64,7 @@ Every parsed node extends `KMarkdownNode<T>` and exposes the following propertie
 | `quote-block` | `KMarkdownQuoteBlockNode` | — |
 | `code-block` | `KMarkdownCodeBlockNode` | `{ language?: string }` |
 | `code-inline` | `KMarkdownCodeInlineNode` | — |
+| `hard-line-break` | `KMarkdownHardLineBreakNode` | — |
 | `latex-block` | `KMarkdownLatexBlockNode` | — |
 | `latex-inline` | `KMarkdownLatexInlineNode` | — |
 | `line-between` | `KMarkdownLineBetweenNode` | — |

@@ -9,7 +9,7 @@ const KMarkdownLinkSyntax: KMarkdownSyntax = {
 
     for (const match of matches) {
       const remainingText = text.substring(match.end + 1);
-      const urlMatcher = /^\s*\(([^<][^")]*|<[^>]+>)\s*(?:"([^"]+)")?\s*\)/;
+      const urlMatcher = /^[^\S\n]*\(([^<][^")]*|<[^>]+>)[^\S\n]*(?:"([^"]+)")?[^\S\n]*\)/;
       const urlMatch = remainingText.match(urlMatcher);
 
       if (urlMatch) {
@@ -39,7 +39,7 @@ const KMarkdownAutoLinkSyntax: KMarkdownSyntax = {
       return [];
     }
     const matcher =
-      /(((ht|f)tps?):\/\/)([^!@#$%^&*?.\s-]([^!@#$%^&*?.\s]{0,63}[^!@#$%^&*?.\s])?\.)+[a-z]{2,6}\/?/g;
+      /(((ht|f)tps?):\/\/)([^!@#$%^&*?.\s-]([^!@#$%^&*?.\s]{0,63}[^!@#$%^&*?.\s])?\.)+[a-z]{2,63}\/?/gi;
     return [...text.matchAll(matcher)].map((value) => {
       return {
         startIndex: value.index,

@@ -3,14 +3,14 @@ import { KMarkdownSyntax } from '../types.js';
 const KMarkdownLatexBlockSyntax: KMarkdownSyntax = {
   name: 'latex-block',
   matcher(text) {
-    const matcher = /^\$\$\s*((?:(?!\$\$).)*)\$\$/gms;
+    const matcher = /^[^\S\n]*\$\$([\s\S]*?)\$\$[^\S\n]*(?=\n|$)/gm;
     return [...text.matchAll(matcher)].map((value) => {
       return {
         startIndex: value.index,
         length: value[0].length,
         node: {
           name: 'latex-block',
-          content: [value[1]],
+          content: [value[1].trim()],
         },
       };
     });
@@ -19,7 +19,7 @@ const KMarkdownLatexBlockSyntax: KMarkdownSyntax = {
 const KMarkdownLatexInlineSyntax: KMarkdownSyntax = {
   name: 'latex-inline',
   matcher(text) {
-    const matcher = /\$([^$]+)\$/gm;
+    const matcher = /(?<!\$)\$([^$\n]*\S[^$\n]*)\$(?!\$)/g;
     return [...text.matchAll(matcher)].map((value) => {
       return {
         startIndex: value.index,

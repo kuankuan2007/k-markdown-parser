@@ -3,9 +3,11 @@ import { KMarkdownSyntax } from '../types.js';
 const KMarkdownQuoteSyntax: KMarkdownSyntax = {
   name: 'quote',
   matcher(text) {
-    const matcher = /^\s*>\s*.+/gms;
+    const matcher = /^[^\S\n]*>[^\n]*(?:\n[^\S\n]*>[^\n]*)*/gm;
     return [...text.matchAll(matcher)].map((value) => {
-      const content = value[0].replaceAll(/^\s*>[^\S\n]*/gm, '').replaceAll(/^\s*$/gm, '');
+      const content = value[0]
+        .replaceAll(/^[^\S\n]*>[^\S\n]*/gm, '')
+        .replaceAll(/^[^\S\n]*$/gm, '');
       return {
         startIndex: value.index,
         length: value[0].length,
