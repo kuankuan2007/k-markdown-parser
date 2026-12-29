@@ -167,13 +167,17 @@ The default pipeline:
 
 | Group | Syntaxes | Sub-parsing starts at |
 | --- | --- | --- |
-| `block` | code-block, latex-block | (none) |
-| `post-block` | `#` title, `---` title, line-between | `inline` |
+| `block-1` | fenced code block, latex-block, indented code block | (none) |
+| `block-2` | table | `inline` |
+| `post-block-1` | ATX (`#`) heading | `inline` |
+| `post-block-2` | Setext (`---` / `===`) heading, thematic break | `inline` |
 | `quote` | quote-block | (default) |
 | `pre-paragraph` | segmentation | (default) |
-| `paragraph` | table, task-list, unordered-list, ordered-list, paragraph | (default) |
+| `paragraph` | task-list, unordered-list, ordered-list | (default) |
 | `post-paragraph` | paragraph | (default) |
-| `inline` | code-inline, latex-inline, bold/italic, delete-line, subscript, superscript, image, link, email, emoji, xml | (default) |
+| `inline` | code-inline, latex-inline, hard-line-break, bold/italic, delete-line, subscript, superscript, image, link, email, emoji, xml | (default) |
+
+Code blocks can use triple-backtick fences (with an optional language label) or indentation by four spaces or one tab. A hard line break is recognized when a line ends with at least two spaces before the newline and the next line contains non-whitespace text.
 
 ---
 
